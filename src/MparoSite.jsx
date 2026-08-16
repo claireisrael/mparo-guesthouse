@@ -160,7 +160,6 @@ const CATEGORIES = ["All", "Rooms", "Restaurant", "Bar", "Conference", "Gardens"
 const PHOTOS = [
   { label: "Deluxe guest room", category: "Rooms", photo: REAL_PHOTOS.bedroomInterior },
   { label: "Cosy room styling", category: "Rooms", photo: REAL_PHOTOS.roomCozy },
-  { label: "En-suite bathroom", category: "Rooms", from: "#B08D3E", to: "#6E5730" },
   { label: "Guest room building", category: "Rooms", photo: REAL_PHOTOS.roomBuildingExterior },
   { label: "Restaurant dining hall", category: "Restaurant", photo: REAL_PHOTOS.restaurantInterior },
   { label: "Chef's special dish", category: "Restaurant", photo: REAL_PHOTOS.restaurantFood },
@@ -225,14 +224,28 @@ function GlobalStyle() {
       .mparo-btn-primary:hover { background: ${COLORS.goldLight} !important; }
       .mparo-btn-outline:hover { background: rgba(255,255,255,0.14) !important; }
       .mparo-nav-cta:hover { background: ${COLORS.maroonDark} !important; }
-      .mparo-nav-link { position: relative; cursor: pointer; padding: 4px 0; }
+      .mparo-header { background: ${COLORS.white}; }
+      .mparo-header.is-scrolled { box-shadow: 0 10px 28px rgba(43,33,28,0.08); }
+      .mparo-header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: none; margin: 0; padding: 18px clamp(20px, 4vw, 56px); transition: padding .25s ease; }
+      .mparo-header.is-scrolled .mparo-header-inner { padding-top: 12px; padding-bottom: 12px; }
+      .mparo-logo { font-weight: 600; font-size: 28px; color: ${COLORS.maroon}; background: none; border: none; cursor: pointer; text-align: left; letter-spacing: 0.04em; line-height: 1; }
+      .mparo-nav-link { position: relative; cursor: pointer; padding: 8px 2px 10px; font-size: 14.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: ${COLORS.ink}; background: none; border: none; }
       .mparo-nav-link:hover { color: ${COLORS.maroon} !important; }
+      .mparo-nav-link.mparo-active { color: ${COLORS.maroon}; }
       .mparo-nav-link::after {
-        content: ""; position: absolute; left: 0; bottom: -3px; height: 2px; width: 0;
+        content: ""; position: absolute; left: 0; bottom: 4px; height: 1.5px; width: 0;
         background: linear-gradient(90deg, ${COLORS.gold}, ${COLORS.maroon});
         transition: width .3s cubic-bezier(.22,1,.36,1);
       }
       .mparo-nav-link:hover::after, .mparo-nav-link.mparo-active::after { width: 100%; }
+      .mparo-desktop-nav { display: none; align-items: center; gap: 36px; }
+      .mparo-mobile-toggle {
+        width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid ${COLORS.line} !important; border-radius: 2px; background: ${COLORS.cream} !important; cursor: pointer; padding: 0;
+      }
+      .mparo-header.is-menu-open .mparo-mobile-toggle { background: ${COLORS.maroon} !important; border-color: ${COLORS.maroon} !important; }
+      .mparo-nav-backdrop { display: none; }
+      .mparo-mobile-panel { display: none; }
       @keyframes caretBlink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
       .mparo-caret { display: inline-block; animation: caretBlink 0.9s steps(1) infinite; margin-left: 1px; color: ${COLORS.gold}; }
       .mparo-service-card:hover { background: ${COLORS.cream} !important; }
@@ -259,6 +272,38 @@ function GlobalStyle() {
       @media (min-width: 900px) {
         .mparo-desktop-nav { display: flex !important; }
         .mparo-mobile-toggle { display: none !important; }
+        .mparo-mobile-panel, .mparo-nav-backdrop { display: none !important; }
+      }
+      @media (min-width: 900px) and (max-width: 1199px) {
+        .mparo-desktop-nav { gap: 22px; }
+        .mparo-nav-link { font-size: 13px; letter-spacing: 0.08em; }
+      }
+      @media (max-width: 899px) {
+        .mparo-nav-backdrop {
+          display: block; position: fixed; inset: 0; background: rgba(43,33,28,0.38); z-index: 75;
+          opacity: 0; pointer-events: none; transition: opacity .28s ease;
+        }
+        .mparo-nav-backdrop.is-open { opacity: 1; pointer-events: auto; }
+        .mparo-mobile-panel {
+          display: block; max-height: 0; overflow: hidden; opacity: 0;
+          background: ${COLORS.cream}; border-top: 1px solid ${COLORS.line};
+          transition: max-height .4s cubic-bezier(.22,1,.36,1), opacity .28s ease;
+        }
+        .mparo-header.is-menu-open .mparo-mobile-panel {
+          max-height: min(640px, calc(100dvh - 72px)); opacity: 1;
+        }
+        .mparo-mobile-link {
+          width: 100%; display: flex; align-items: baseline; gap: 14px;
+          padding: 15px 0; background: none; border: none; border-bottom: 1px solid ${COLORS.line};
+          text-align: left; cursor: pointer; color: ${COLORS.maroonDark} !important;
+        }
+        .mparo-mobile-link.is-active { color: ${COLORS.maroon} !important; }
+        .mparo-mobile-index { font-family: 'Work Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: ${COLORS.gold}; min-width: 22px; }
+        .mparo-mobile-label { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+        .mparo-header.is-menu-open .mparo-mobile-panel { overflow-y: auto; }
+        .mparo-mobile-cta { width: 100%; margin-top: 8px; }
+        .mparo-mobile-contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; }
+        .mparo-mobile-contacts a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: ${COLORS.ink}; }
       }
       @media (max-width: 899px) {
         .mparo-about-grid, .mparo-contact-grid, .mparo-footer-grid, .mparo-form-row,
@@ -287,9 +332,14 @@ function GlobalStyle() {
         .mparo-splithero-grid { grid-template-columns: 1fr !important; }
         .mparo-splithero-grid > div:nth-child(2) { order: -1; max-width: 260px; margin: 0 auto 8px; }
         .mparo-steps-grid, .mparo-svc-grid { gap: 32px !important; }
+        .mparo-header-inner { padding-left: 16px; padding-right: 16px; }
+        .mparo-logo { font-size: 20px; }
+        .mparo-mobile-label { font-size: 22px; }
+        .mparo-mobile-panel-inner { padding: 8px 16px 22px !important; }
       }
       @media (max-width: 420px) {
         .mparo-hero-home { min-height: 400px !important; }
+        .mparo-logo-tagline { font-size: 8px !important; letter-spacing: 0.1em !important; }
       }
       @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.55); } 70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
       @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
@@ -303,7 +353,7 @@ function GlobalStyle() {
       }
       [data-variant="maroon"]:hover {
         background: ${COLORS.gold} !important;
-        color: ${COLORS.maroonDark} !important;
+        color: ${COLORS.white} !important;
         transform: translateY(-3px);
         letter-spacing: 0.015em;
       }
@@ -315,11 +365,12 @@ function GlobalStyle() {
       }
       .mparo-btn-outline:hover {
         transform: translateY(-3px);
-        background: ${COLORS.white} !important;
-        color: ${COLORS.maroonDark} !important;
-        border-color: ${COLORS.white} !important;
+        background: ${COLORS.gold} !important;
+        color: ${COLORS.white} !important;
+        border-color: ${COLORS.gold} !important;
       }
-      .mparo-nav-cta:hover { background: ${COLORS.gold} !important; color: ${COLORS.maroonDark} !important; transform: translateY(-2px); }
+      .mparo-nav-cta:hover { background: ${COLORS.gold} !important; color: ${COLORS.white} !important; transform: translateY(-2px); }
+      .mparo-btn-primary:hover, .mparo-cta-btn:hover, .mparo-nav-cta:hover, .mparo-btn-outline:hover { color: ${COLORS.white} !important; }
       .mparo-btn-primary:active, .mparo-cta-btn:active, .mparo-nav-cta:active, .mparo-btn-outline:active { transform: translateY(0) scale(0.96) !important; }
       .mparo-tab, .mparo-filter-btn { transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease; }
       .mparo-tab:hover, .mparo-filter-btn:hover { transform: translateY(-2px); }
@@ -404,7 +455,7 @@ function FadeUp({ children, delay = 0, distance = 26, style }) {
 }
 
 // Types out each phrase letter by letter, pauses, deletes it, then moves to the next — looping forever.
-function TypewriterText({ phrases, typingSpeed = 55, deletingSpeed = 28, pause = 1500, style }) {
+function TypewriterText({ phrases, typingSpeed = 55, deletingSpeed = 28, pause = 1500, style, className }) {
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -427,7 +478,7 @@ function TypewriterText({ phrases, typingSpeed = 55, deletingSpeed = 28, pause =
   }, [subIndex, deleting, index, phrases, typingSpeed, deletingSpeed, pause]);
 
   return (
-    <span style={style}>
+    <span className={className} style={style}>
       {phrases[index].substring(0, subIndex)}
       <span className="mparo-caret">|</span>
     </span>
@@ -554,51 +605,67 @@ function Header({ page, navigate, menuOpen, setMenuOpen }) {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  useEffect(() => {
+    const onResize = () => { if (window.innerWidth >= 900) setMenuOpen(false); };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [setMenuOpen]);
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = prev; };
+  }, [menuOpen]);
+
   return (
-    <header className="mparo-header" style={{
-      position: "sticky", top: 0, zIndex: 50, background: COLORS.white,
-      borderBottom: `1px solid ${COLORS.line}`,
-    }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 24px", maxWidth: 1180, margin: "0 auto" }}>
-        <button onClick={() => navigate("home")} className="display" style={{ fontWeight: 600, fontSize: 23, color: COLORS.maroon, background: "none", border: "none", cursor: "pointer", textAlign: "left", letterSpacing: "0.01em" }}>
-          MPARO
-          <TypewriterText
-            phrases={["Guest Apartment Hotel", "In the Heart of Hoima", "Home of Excellence"]}
-            style={{ display: "block", fontFamily: "'Work Sans', sans-serif", fontWeight: 500, fontSize: 9.5, letterSpacing: "0.16em", color: COLORS.gold, textTransform: "uppercase", marginTop: 2, minHeight: 12 }}
-          />
-        </button>
-        <nav style={{ display: "none", alignItems: "center", gap: 32 }} className="mparo-desktop-nav">
-          {NAV_LINKS.map((l) => (
-            <button key={l.key} onClick={() => navigate(l.key)} className={`mparo-nav-link${page === l.key ? " mparo-active" : ""}`} style={{
-              fontSize: 14.5, fontWeight: page === l.key ? 700 : 500, color: page === l.key ? COLORS.maroon : COLORS.ink,
-              background: "none", border: "none",
-            }}>{l.label}</button>
-          ))}
-          <button onClick={() => navigate("contact")} className="mparo-nav-cta" style={{
-            background: COLORS.maroon, color: COLORS.white, padding: "10px 20px", borderRadius: 2,
-            fontSize: 13.5, fontWeight: 600, transition: "background .15s ease", border: "none", cursor: "pointer",
-          }}>Book Now</button>
-        </nav>
-        <button onClick={() => setMenuOpen((v) => !v)} aria-label="Toggle menu" style={{ background: "none", border: "none", cursor: "pointer" }} className="mparo-mobile-toggle">
-          {menuOpen ? <X size={24} color={COLORS.maroon} /> : <Menu size={24} color={COLORS.maroon} />}
-        </button>
-      </div>
-      {menuOpen && (
-        <div style={{ borderTop: `1px solid ${COLORS.line}`, padding: "12px 24px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
-          {NAV_LINKS.map((l) => (
-            <button key={l.key} onClick={() => navigate(l.key)} style={{
-              fontSize: 15, fontWeight: page === l.key ? 700 : 500, color: page === l.key ? COLORS.maroon : COLORS.ink,
-              background: "none", border: "none", textAlign: "left", cursor: "pointer",
-            }}>{l.label}</button>
-          ))}
-          <button className="mparo-cta-btn" data-variant="maroon" onClick={() => navigate("contact")} style={{
-            background: COLORS.maroon, color: COLORS.white, padding: "12px 20px", textAlign: "center",
-            borderRadius: 2, fontSize: 14, fontWeight: 600, border: "none", cursor: "pointer",
-          }}>Book Now</button>
+    <>
+      <div className={`mparo-nav-backdrop${menuOpen ? " is-open" : ""}`} onClick={() => setMenuOpen(false)} />
+      <header className={`mparo-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-menu-open" : ""}`} style={{
+        position: "sticky", top: 0, zIndex: 80, background: COLORS.white,
+        borderBottom: `1px solid ${COLORS.line}`,
+      }}>
+        <div className="mparo-header-inner">
+          <button onClick={() => navigate("home")} className="display mparo-logo">
+            MPARO
+            <TypewriterText
+              phrases={["Guest Apartment Hotel", "In the Heart of Hoima", "Home of Excellence"]}
+              style={{ display: "block", fontFamily: "'Work Sans', sans-serif", fontWeight: 500, fontSize: 10.5, letterSpacing: "0.16em", color: COLORS.gold, textTransform: "uppercase", marginTop: 6, minHeight: 13 }}
+              className="mparo-logo-tagline"
+            />
+          </button>
+          <nav className="mparo-desktop-nav">
+            {NAV_LINKS.map((l) => (
+              <button key={l.key} onClick={() => navigate(l.key)} className={`mparo-nav-link${page === l.key ? " mparo-active" : ""}`}>{l.label}</button>
+            ))}
+            <button onClick={() => navigate("contact")} className="mparo-nav-cta" style={{
+              background: COLORS.maroon, color: COLORS.white, padding: "12px 24px", borderRadius: 2,
+              fontSize: 13.5, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", border: "none", cursor: "pointer",
+            }}>Book Now</button>
+          </nav>
+          <button onClick={() => setMenuOpen((v) => !v)} className="mparo-mobile-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
+            {menuOpen ? <X size={20} color={COLORS.white} /> : <Menu size={20} color={COLORS.maroon} />}
+          </button>
         </div>
-      )}
-      <div style={{ height: 3, background: `linear-gradient(90deg, ${COLORS.maroon}, ${COLORS.gold}, ${COLORS.maroon})` }} />
-    </header>
+        <div className="mparo-mobile-panel" id="mparo-mobile-menu">
+          <div className="mparo-mobile-panel-inner" style={{ padding: "10px 24px 28px" }}>
+            {NAV_LINKS.map((l, i) => (
+              <button key={l.key} onClick={() => navigate(l.key)} className={`mparo-mobile-link${page === l.key ? " is-active" : ""}`}>
+                <span className="mparo-mobile-index">0{i + 1}</span>
+                <span className="mparo-mobile-label">{l.label}</span>
+              </button>
+            ))}
+            <button className="mparo-cta-btn mparo-mobile-cta" data-variant="maroon" onClick={() => navigate("contact")} style={{
+              background: COLORS.maroon, color: COLORS.white, padding: "14px 20px", textAlign: "center",
+              borderRadius: 2, fontSize: 13, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", border: "none", cursor: "pointer",
+            }}>Book Now</button>
+            <div className="mparo-mobile-contacts">
+              <a href="tel:+256772405084"><Phone size={14} color={COLORS.gold} /> 0772 405 084</a>
+              <a href="mailto:mparoguestapartments@gmail.com"><Mail size={14} color={COLORS.gold} /> Email us</a>
+            </div>
+          </div>
+        </div>
+        <div style={{ height: 3, background: `linear-gradient(90deg, ${COLORS.maroon}, ${COLORS.gold}, ${COLORS.maroon})` }} />
+      </header>
+    </>
   );
 }
 
@@ -705,7 +772,7 @@ function SplitHero({ eyebrow, title, subtitle, page, navigate, slides, accent = 
                 {ctas.map((c) => (
                   <a key={c.label} href={c.href} target={c.href.startsWith("tel:") ? undefined : "_blank"} rel="noopener noreferrer" className="mparo-cta-btn" data-variant={c.variant || "maroon"} style={{
                     background: c.variant === "gold" ? COLORS.gold : COLORS.maroon,
-                    color: c.variant === "gold" ? COLORS.maroonDark : COLORS.white,
+                    color: COLORS.white,
                     padding: "13px 24px", fontSize: 13.5, fontWeight: 600, borderRadius: 2, display: "inline-block",
                   }}>{c.label}</a>
                 ))}
@@ -1211,7 +1278,7 @@ function HomePage({ navigate }) {
           />
           <FadeUp delay={780}><p style={{ fontSize: "clamp(15px, 2.4vw, 17.5px)", maxWidth: 500, color: COLORS.white, fontWeight: 450, marginBottom: 32, lineHeight: 1.6, textShadow: "0 1px 3px rgba(0,0,0,0.65), 0 2px 14px rgba(0,0,0,0.45)" }}>Spacious rooms, Ugandan hospitality, tranquil gardens and a conference hall built for every occasion — all under one roof at Mparo.</p></FadeUp>
           <FadeUp delay={900}><div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <button onClick={() => navigate("contact")} className="mparo-btn-primary" data-variant="gold" style={{ background: COLORS.gold, color: COLORS.maroonDark, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", border: "none", cursor: "pointer" }}>Book a stay</button>
+            <button onClick={() => navigate("contact")} className="mparo-btn-primary" data-variant="gold" style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", border: "none", cursor: "pointer" }}>Book a stay</button>
             <button onClick={() => navigate("contact")} className="mparo-btn-outline" style={{ border: "1.5px solid rgba(255,255,255,0.7)", color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", background: "none", cursor: "pointer" }}>Plan an event</button>
           </div></FadeUp>
         </div>
@@ -1294,7 +1361,7 @@ function HomePage({ navigate }) {
         <Reveal><div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ color: COLORS.white, fontSize: 28, fontWeight: 600, marginBottom: 12 }}>Ready to plan your stay?</h2>
           <p style={{ color: "#F3E9DC", fontSize: 15.5, marginBottom: 26 }}>Send a booking request or an event enquiry and our team will confirm availability directly with you.</p>
-          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.maroonDark, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
+          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
         </div></Reveal>
       </section>
     </>
@@ -1361,7 +1428,7 @@ function ServicesPage({ navigate }) {
         <Reveal><div style={{ position: "relative", maxWidth: 620, margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ color: COLORS.white, fontSize: 28, fontWeight: 600, marginBottom: 12 }}>Not sure what fits your event?</h2>
           <p style={{ color: "#F3E9DC", fontSize: 15.5, marginBottom: 26 }}>Tell us what you're planning and our team will help you put the right combination of services together.</p>
-          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.maroonDark, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
+          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
         </div></Reveal>
       </section>
     </>
@@ -1520,7 +1587,7 @@ function AboutPage({ navigate }) {
         <Reveal><div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ color: COLORS.white, fontSize: 26, fontWeight: 600, marginBottom: 12 }}>Come experience it for yourself</h2>
           <p style={{ color: "#F3E9DC", fontSize: 15, marginBottom: 24 }}>We'd love to welcome you to Mparo — for a stay, a meal, or a celebration.</p>
-          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.maroonDark, padding: "14px 26px", fontSize: 14, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
+          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.white, padding: "14px 26px", fontSize: 14, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
         </div></Reveal>
       </section>
     </>
