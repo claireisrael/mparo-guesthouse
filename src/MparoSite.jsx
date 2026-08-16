@@ -287,11 +287,6 @@ function GlobalStyle() {
         .mparo-splithero-grid { grid-template-columns: 1fr !important; }
         .mparo-splithero-grid > div:nth-child(2) { order: -1; max-width: 260px; margin: 0 auto 8px; }
         .mparo-steps-grid, .mparo-svc-grid { gap: 32px !important; }
-        .mparo-topbar-tagline { display: none !important; }
-        .mparo-topbar a { font-size: 11.5px !important; }
-      }
-      @media (max-width: 480px) {
-        .mparo-topbar { display: none !important; }
       }
       @media (max-width: 420px) {
         .mparo-hero-home { min-height: 400px !important; }
@@ -490,7 +485,7 @@ function AnimatedHeading({ text, as: Tag = "h2", stagger = 55, style }) {
 
 // Continuous, seamless scrolling ticker. Content is duplicated so the loop
 // never visibly resets, and the whole strip pauses on hover for readability.
-function Marquee({ items, background = COLORS.gold, color = COLORS.maroonDark, speed = 32 }) {
+function Marquee({ items, background = COLORS.gold, color = COLORS.white, speed = 32 }) {
   return (
     <div className="mparo-marquee" style={{ background, overflow: "hidden", padding: "18px 0" }}>
       <div className="mparo-marquee-track" style={{ display: "flex", width: "max-content", animationDuration: `${speed}s` }}>
@@ -550,22 +545,6 @@ function PageTransition({ pageKey, children }) {
 }
 
 /* ============================== SHARED PIECES ============================== */
-
-function TopBar() {
-  return (
-    <div className="mparo-topbar" style={{ background: COLORS.maroonDark, color: "#D9CCB8" }}>
-      <div style={{ maxWidth: 1180, margin: "0 auto", padding: "8px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12.5 }}>
-        <a href="mailto:mparoguestapartments@gmail.com" style={{ display: "flex", alignItems: "center", gap: 6, color: "inherit" }}>
-          <Mail size={13} color={COLORS.gold} /> mparoguestapartments@gmail.com
-        </a>
-        <span className="mparo-topbar-tagline" style={{ color: COLORS.goldLight, letterSpacing: "0.1em", fontSize: 11, textTransform: "uppercase" }}>Home of Excellence — Hoima, Uganda</span>
-        <a href="tel:+256772405084" style={{ display: "flex", alignItems: "center", gap: 6, color: "inherit" }}>
-          <Phone size={13} color={COLORS.gold} /> 0772 405 084
-        </a>
-      </div>
-    </div>
-  );
-}
 
 function Header({ page, navigate, menuOpen, setMenuOpen }) {
   const [scrolled, setScrolled] = useState(false);
@@ -1785,7 +1764,6 @@ export default function App() {
     <div className="mparo-root">
       <GlobalStyle />
       <ScrollProgress />
-      <TopBar />
       <Header page={page} navigate={navigate} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       {page === "home" && <PageTransition pageKey="home"><HomePage navigate={navigate} /></PageTransition>}
       {page === "services" && <PageTransition pageKey="services"><ServicesPage navigate={navigate} /></PageTransition>}
