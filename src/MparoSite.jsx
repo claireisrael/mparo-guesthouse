@@ -660,9 +660,6 @@ function Footer({ navigate }) {
             <p style={{ fontSize: 13, color: "#C9B99A" }}>mparoguestapartments@gmail.com</p>
           </div>
         </div>
-        <div style={{ borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: 20, fontSize: 12, color: "#B29E7C", textAlign: "center" }}>
-          <span>© 2026 Mparo Guest Apartment Hotel Ltd. All rights reserved.</span>
-        </div>
       </div>
       <div style={{ height: 4, marginTop: 24, background: `linear-gradient(90deg, ${COLORS.maroonDark}, ${COLORS.gold}, ${COLORS.maroonDark})` }} />
     </footer>
