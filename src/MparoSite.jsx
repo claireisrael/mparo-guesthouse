@@ -1525,7 +1525,7 @@ function AboutPage({ navigate }) {
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px" }}>
           <div className="mparo-about-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "center" }}>
             <Reveal x={-40}><div style={{ border: `1px solid ${COLORS.line}`, borderRadius: 2, overflow: "hidden", height: 320 }}>
-              <iframe title="Mparo location map" src="https://www.google.com/maps?q=Mparo,Hoima,Uganda&output=embed" style={{ width: "100%", height: "100%", border: "none" }} loading="lazy" />
+              <iframe title="Mparo Guest Apartments Hoima location map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3832.7270853975633!2d31.37921807314536!3d1.4338498361213166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1764db1121d745a3%3A0xe4525c82c1657b33!2sMPARO%20GUEST%20APARTMENTS%20HOIMA!5e0!3m2!1sen!2sug!4v1786890073239!5m2!1sen!2sug" style={{ width: "100%", height: "100%", border: "none" }} allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
             </div></Reveal>
             <Reveal x={40} delay={100}><div>
               <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: COLORS.gold, display: "block", marginBottom: 12 }}>Why Hoima</span>
@@ -1654,7 +1654,7 @@ function ContactPage({ navigate }) {
                 <InfoRow icon={<MapPin size={15} color={COLORS.white} />} title="Location" text="100 meters off Masindi Road, Opp Amagasane, Mparo, Hoima" last />
               </div>
               <div style={{ borderRadius: 6, overflow: "hidden", height: 280, border: `1px solid ${COLORS.line}` }}>
-                <iframe title="Mparo location map" src="https://www.google.com/maps?q=Mparo,Hoima,Uganda&output=embed" style={{ width: "100%", height: "100%", border: "none" }} loading="lazy" />
+                <iframe title="Mparo Guest Apartments Hoima location map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3832.7270853975633!2d31.37921807314536!3d1.4338498361213166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1764db1121d745a3%3A0xe4525c82c1657b33!2sMPARO%20GUEST%20APARTMENTS%20HOIMA!5e0!3m2!1sen!2sug!4v1786890073239!5m2!1sen!2sug" style={{ width: "100%", height: "100%", border: "none" }} allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
               </div>
             </div></Reveal>
           </div>
