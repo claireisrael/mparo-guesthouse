@@ -147,6 +147,12 @@ const SERVICES = [
   },
 ];
 
+const BOOKING_SERVICE_NAMES = SERVICES.map((s) => s.name);
+
+function goToBooking(navigate, service = "") {
+  navigate("contact", "booking-form", { tab: "booking", service });
+}
+
 const GALLERY_TEASER = [
   { label: "Guest room", photo: REAL_PHOTOS.bedroomInterior, tall: true },
   { label: "Conference hall", photo: REAL_PHOTOS.conferenceRoomA },
@@ -390,6 +396,13 @@ function GlobalStyle() {
       .mparo-hero-chip { transition: transform .2s ease, border-color .2s ease, color .2s ease; }
       .mparo-hero-chip:hover { transform: translateY(-2px); border-color: ${COLORS.gold} !important; color: ${COLORS.maroon} !important; }
       .mparo-hero-badge { animation: floatY 4.5s ease-in-out infinite; }
+      #booking-form { scroll-margin-top: 110px; }
+      #booking-form:focus { outline: none; }
+      @keyframes prefillPulse {
+        0%, 100% { border-bottom-color: ${COLORS.line}; }
+        35% { border-bottom-color: ${COLORS.gold}; }
+      }
+      .mparo-prefill-pulse { animation: prefillPulse 1.6s ease; }
     `}} />
   );
 }
@@ -636,7 +649,7 @@ function Header({ page, navigate, menuOpen, setMenuOpen }) {
             {NAV_LINKS.map((l) => (
               <button key={l.key} onClick={() => navigate(l.key)} className={`mparo-nav-link${page === l.key ? " mparo-active" : ""}`}>{l.label}</button>
             ))}
-            <button onClick={() => navigate("contact")} className="mparo-nav-cta" style={{
+            <button onClick={() => goToBooking(navigate)} className="mparo-nav-cta" style={{
               background: COLORS.maroon, color: COLORS.white, padding: "12px 24px", borderRadius: 2,
               fontSize: 13.5, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", border: "none", cursor: "pointer",
             }}>Book Now</button>
@@ -653,7 +666,7 @@ function Header({ page, navigate, menuOpen, setMenuOpen }) {
                 <span className="mparo-mobile-label">{l.label}</span>
               </button>
             ))}
-            <button className="mparo-cta-btn mparo-mobile-cta" data-variant="maroon" onClick={() => navigate("contact")} style={{
+            <button className="mparo-cta-btn mparo-mobile-cta" data-variant="maroon" onClick={() => goToBooking(navigate)} style={{
               background: COLORS.maroon, color: COLORS.white, padding: "14px 20px", textAlign: "center",
               borderRadius: 2, fontSize: 13, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", border: "none", cursor: "pointer",
             }}>Book Now</button>
@@ -998,11 +1011,17 @@ function ErrorFallback({ mailtoHref }) {
   );
 }
 
-function BookingFormFields() {
+function BookingFormFields({ selectedService = "" }) {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [mailtoHref, setMailtoHref] = useState("");
+  const prefilled = BOOKING_SERVICE_NAMES.includes(selectedService) ? selectedService : "";
+  const [service, setService] = useState(prefilled);
+
+  useEffect(() => {
+    setService(BOOKING_SERVICE_NAMES.includes(selectedService) ? selectedService : "");
+  }, [selectedService]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -1039,15 +1058,29 @@ function BookingFormFields() {
   }
   return (
     <form onSubmit={handleSubmit} style={{ background: COLORS.white, padding: '36px 32px', borderRadius: 6, border: `1px solid ${COLORS.line}` }}>
+      {prefilled && (
+        <p style={{ fontSize: 13.5, color: COLORS.maroon, background: COLORS.cream, borderLeft: `3px solid ${COLORS.gold}`, padding: "10px 14px", marginBottom: 18, lineHeight: 1.5 }}>
+          You're booking <strong>{prefilled}</strong>. Change the service below if you meant something else.
+        </p>
+      )}
       <div className="mparo-form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
         <Field label="Full name"><input type="text" name="fullName" placeholder="Your full name" style={inputStyle} required /></Field>
         <Field label="Phone number"><input type="tel" name="phone" placeholder="07XX XXX XXX" style={inputStyle} required /></Field>
       </div>
       <div className="mparo-form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
         <Field label="Service">
-          <select name="service" style={inputStyle}>
-            <option>Guest room</option><option>Restaurant / buffet</option><option>Conference facilities</option>
-            <option>Gardens & events</option><option>Bar reservation</option>
+          <select
+            name="service"
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+            required
+            className={prefilled ? "mparo-prefill-pulse" : undefined}
+            style={inputStyle}
+          >
+            <option value="" disabled>Choose a service</option>
+            {BOOKING_SERVICE_NAMES.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
           </select>
         </Field>
         <Field label="Number of guests"><input type="number" name="guests" placeholder="e.g. 2" style={inputStyle} /></Field>
@@ -1278,8 +1311,8 @@ function HomePage({ navigate }) {
           />
           <FadeUp delay={780}><p style={{ fontSize: "clamp(15px, 2.4vw, 17.5px)", maxWidth: 500, color: COLORS.white, fontWeight: 450, marginBottom: 32, lineHeight: 1.6, textShadow: "0 1px 3px rgba(0,0,0,0.65), 0 2px 14px rgba(0,0,0,0.45)" }}>Spacious rooms, Ugandan hospitality, tranquil gardens and a conference hall built for every occasion — all under one roof at Mparo.</p></FadeUp>
           <FadeUp delay={900}><div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <button onClick={() => navigate("contact")} className="mparo-btn-primary" data-variant="gold" style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", border: "none", cursor: "pointer" }}>Book a stay</button>
-            <button onClick={() => navigate("contact")} className="mparo-btn-outline" style={{ border: "1.5px solid rgba(255,255,255,0.7)", color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", background: "none", cursor: "pointer" }}>Plan an event</button>
+            <button onClick={() => goToBooking(navigate, "Guest Rooms")} className="mparo-btn-primary" data-variant="gold" style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", border: "none", cursor: "pointer" }}>Book a stay</button>
+            <button onClick={() => goToBooking(navigate, "Gardens & Events")} className="mparo-btn-outline" style={{ border: "1.5px solid rgba(255,255,255,0.7)", color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", background: "none", cursor: "pointer" }}>Plan an event</button>
           </div></FadeUp>
         </div>
       </section>
@@ -1361,7 +1394,7 @@ function HomePage({ navigate }) {
         <Reveal><div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ color: COLORS.white, fontSize: 28, fontWeight: 600, marginBottom: 12 }}>Ready to plan your stay?</h2>
           <p style={{ color: "#F3E9DC", fontSize: 15.5, marginBottom: 26 }}>Send a booking request or an event enquiry and our team will confirm availability directly with you.</p>
-          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
+          <button className="mparo-cta-btn" data-variant="gold" onClick={() => goToBooking(navigate)} style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
         </div></Reveal>
       </section>
     </>
@@ -1415,7 +1448,7 @@ function ServicesPage({ navigate }) {
                       </div>
                     ))}
                   </div>
-                  <button onClick={() => navigate("contact")} className="mparo-btn-primary mparo-arrow-link" data-variant="maroon" style={{ background: COLORS.maroon, color: COLORS.white, padding: "14px 26px", fontSize: 14, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>{s.cta} <span className="mparo-arrow-glyph">→</span></button>
+                  <button onClick={() => goToBooking(navigate, s.name)} className="mparo-btn-primary mparo-arrow-link" data-variant="maroon" style={{ background: COLORS.maroon, color: COLORS.white, padding: "14px 26px", fontSize: 14, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>{s.cta} <span className="mparo-arrow-glyph">→</span></button>
                 </Reveal>
               </div>
             </div>
@@ -1428,7 +1461,7 @@ function ServicesPage({ navigate }) {
         <Reveal><div style={{ position: "relative", maxWidth: 620, margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ color: COLORS.white, fontSize: 28, fontWeight: 600, marginBottom: 12 }}>Not sure what fits your event?</h2>
           <p style={{ color: "#F3E9DC", fontSize: 15.5, marginBottom: 26 }}>Tell us what you're planning and our team will help you put the right combination of services together.</p>
-          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
+          <button className="mparo-cta-btn" data-variant="gold" onClick={() => goToBooking(navigate)} style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 28px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
         </div></Reveal>
       </section>
     </>
@@ -1587,17 +1620,22 @@ function AboutPage({ navigate }) {
         <Reveal><div style={{ position: "relative", maxWidth: 560, margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ color: COLORS.white, fontSize: 26, fontWeight: 600, marginBottom: 12 }}>Come experience it for yourself</h2>
           <p style={{ color: "#F3E9DC", fontSize: 15, marginBottom: 24 }}>We'd love to welcome you to Mparo — for a stay, a meal, or a celebration.</p>
-          <button className="mparo-cta-btn" data-variant="gold" onClick={() => navigate("contact")} style={{ background: COLORS.gold, color: COLORS.white, padding: "14px 26px", fontSize: 14, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
+          <button className="mparo-cta-btn" data-variant="gold" onClick={() => goToBooking(navigate)} style={{ background: COLORS.gold, color: COLORS.white, padding: "14px 26px", fontSize: 14, fontWeight: 600, borderRadius: 2, border: "none", cursor: "pointer" }}>Get in touch</button>
         </div></Reveal>
       </section>
     </>
   );
 }
 
-function ContactPage({ navigate }) {
-  const [activeTab, setActiveTab] = useState("booking");
+function ContactPage({ navigate, bookingIntent }) {
+  const [activeTab, setActiveTab] = useState(bookingIntent?.tab || "booking");
   const [openFaq, setOpenFaq] = useState(0);
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
+  useEffect(() => {
+    if (!bookingIntent) return;
+    if (bookingIntent.tab) setActiveTab(bookingIntent.tab);
+  }, [bookingIntent]);
 
   const QUICK_CONTACTS = [
     { icon: Phone, label: "Call us", value: "0772 405 084", href: "tel:+256772405084" },
@@ -1667,7 +1705,7 @@ function ContactPage({ navigate }) {
           </div>
         </div>
       </section>
-      <section style={{ padding: "56px 0 88px", background: COLORS.white, overflow: "hidden" }}>
+      <section id="booking-form" tabIndex={-1} style={{ padding: "56px 0 88px", background: COLORS.white, overflow: "hidden" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px" }}>
           <div className="mparo-contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}>
             <Reveal x={-40}><div>
@@ -1688,7 +1726,11 @@ function ContactPage({ navigate }) {
                   ? "Know what you want to book? Fill in the details below and we'll confirm availability."
                   : "Not ready to book, or have a question first? Send us a message and we'll get back to you."}
               </p>
-              {activeTab === "booking" ? <BookingFormFields key="booking" /> : <InquiryFormFields key="inquiry" />}
+              {activeTab === "booking" ? (
+                <BookingFormFields key={`booking-${bookingIntent?.nonce || 0}`} selectedService={bookingIntent?.service || ""} />
+              ) : (
+                <InquiryFormFields key="inquiry" />
+              )}
             </div></Reveal>
             <Reveal x={40} delay={100}><div>
               <div className="mparo-info-card" style={{ background: COLORS.cream, borderRadius: 6, padding: "28px 26px", marginBottom: 20 }}>
@@ -1806,11 +1848,19 @@ export default function App() {
   const [page, setPage] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollTarget, setScrollTarget] = useState(null);
+  const [bookingIntent, setBookingIntent] = useState({ tab: "booking", service: "", nonce: 0 });
 
-  const navigate = (key, anchor = null) => {
+  const navigate = (key, anchor = null, options = null) => {
     setPage(key);
     setMenuOpen(false);
     setScrollTarget(anchor);
+    if (key === "contact") {
+      setBookingIntent({
+        tab: options?.tab || "booking",
+        service: options?.service || "",
+        nonce: Date.now(),
+      });
+    }
     if (!anchor) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   };
 
@@ -1819,8 +1869,7 @@ export default function App() {
     const t = setTimeout(() => {
       const el = document.getElementById(scrollTarget);
       if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 84;
-        window.scrollTo({ top: y, behavior: "smooth" });
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       setScrollTarget(null);
     }, 480);
@@ -1836,7 +1885,7 @@ export default function App() {
       {page === "services" && <PageTransition pageKey="services"><ServicesPage navigate={navigate} /></PageTransition>}
       {page === "gallery" && <PageTransition pageKey="gallery"><GalleryPage navigate={navigate} /></PageTransition>}
       {page === "about" && <PageTransition pageKey="about"><AboutPage navigate={navigate} /></PageTransition>}
-      {page === "contact" && <PageTransition pageKey="contact"><ContactPage navigate={navigate} /></PageTransition>}
+      {page === "contact" && <PageTransition pageKey="contact"><ContactPage navigate={navigate} bookingIntent={bookingIntent} /></PageTransition>}
       <Footer navigate={navigate} />
       <WhatsAppButton />
     </div>
