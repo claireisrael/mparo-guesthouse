@@ -190,7 +190,7 @@ const VALUES = [
 
 const TEAM = [
   { name: "Claire Namagala", role: "General Manager", bio: "Oversees every part of the guest experience, from first enquiry to check-out.", email: "mparoguestapartments@gmail.com", phone: "+256772405084", photo: REAL_PHOTOS.staffGrace },
-  { name: "Staff Member", role: "Front Office Manager", bio: "Runs reception and reservations — usually the first friendly face you meet.", email: "mparoguestapartments@gmail.com", phone: "+256774064901", from: "#B08D3E", to: "#5C4620" },
+  { name: "Staff Member", role: "Front Office Manager", bio: "Runs reception and reservations — usually the first friendly face you meet.", email: "mparoguestapartments@gmail.com", phone: "+256706166012", from: "#B08D3E", to: "#5C4620" },
 ];
 
 const STEPS = [
@@ -715,7 +715,8 @@ function Footer({ navigate }) {
           <div>
             <h4 className="display" style={{ color: COLORS.white, fontSize: 15, fontWeight: 600, marginBottom: 14 }}>Contact</h4>
             <p style={{ fontSize: 13, color: "#C9B99A", marginBottom: 8 }}>0772 405 084</p>
-            <p style={{ fontSize: 13, color: "#C9B99A", marginBottom: 8 }}>0774 064 901</p>
+            <p style={{ fontSize: 13, color: "#C9B99A", marginBottom: 8 }}>0706 166 012</p>
+            <p style={{ fontSize: 13, color: "#C9B99A", marginBottom: 8 }}>0772 473 600</p>
             <p style={{ fontSize: 13, color: "#C9B99A" }}>mparoguestapartments@gmail.com</p>
           </div>
         </div>
@@ -977,15 +978,15 @@ function buildMailtoLink(subject, fields) {
   const body = Object.entries(fields)
     .map(([label, value]) => `${label}: ${value && String(value).trim() ? value : "Not provided"}`)
     .join("\n");
-  return `mailto:clairenamagala128@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:mparoguestapartments@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-// Sends the form straight to Claire's inbox automatically — no email app or
+// Sends the form straight to the hotel inbox automatically — no email app or
 // manual "Send" click needed from the visitor. Free, no signup, no API key.
 // IMPORTANT: the very first submission ever made to this address triggers a
 // one-time confirmation email from FormSubmit that must be opened and clicked
 // to activate delivery — after that, every submission arrives normally.
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/clairenamagala128@gmail.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/mparoguestapartments@gmail.com";
 
 async function submitToMparo(payload) {
   const res = await fetch(FORM_ENDPOINT, {
@@ -1735,7 +1736,7 @@ function ContactPage({ navigate, bookingIntent }) {
             <Reveal x={40} delay={100}><div>
               <div className="mparo-info-card" style={{ background: COLORS.cream, borderRadius: 6, padding: "28px 26px", marginBottom: 20 }}>
                 <InfoRow icon={<Mail size={15} color={COLORS.white} />} title="Email" text="mparoguestapartments@gmail.com" />
-                <InfoRow icon={<Phone size={15} color={COLORS.white} />} title="Phone" text="0772 405 084 · 0774 064 901 · 0776 332 197" />
+                <InfoRow icon={<Phone size={15} color={COLORS.white} />} title="Phone" text="0772 405 084 · 0706 166 012 · 0772 473 600" />
                 <InfoRow icon={<MapPin size={15} color={COLORS.white} />} title="Location" text="100 meters off Masindi Road, Opp Amagasane, Mparo, Hoima" last />
               </div>
               <div style={{ borderRadius: 6, overflow: "hidden", height: 280, border: `1px solid ${COLORS.line}` }}>

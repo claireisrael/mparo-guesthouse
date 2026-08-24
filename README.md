@@ -74,7 +74,7 @@ Any static hosting works, since there's no backend:
 
 ## Things to know before going live
 
-- **Contact forms** — submit automatically to `clairenamagala128@gmail.com` using
+- **Contact forms** — submit automatically to `mparoguestapartments@gmail.com` using
   [FormSubmit](https://formsubmit.co), a free service that needs no signup or
   API key. **Important first-time step:** the very first submission ever sent
   triggers a one-time confirmation email from FormSubmit to that inbox — open
