@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import {
   ChevronLeft, ChevronRight, Menu, X, Mail, Phone, MapPin, Check, ChevronDown,
   Send, CalendarCheck, Clock, Heart, Leaf, Award, Users, Tv, Coffee, Music, Trees, Presentation,
-  MessageCircle, Home,
+  MessageCircle, Home, Car,
 } from "lucide-react";
 
 const REAL_PHOTOS = {
@@ -27,6 +27,7 @@ const REAL_PHOTOS = {
   apartmentExterior: "/images/appartments.jpg",
   apartmentRow: "/images/appartments2.jpg",
   apartmentPorch: "/images/appartments3.jpg",
+  transportVan: "/images/transport.jpeg",
 };
 
 
@@ -71,6 +72,7 @@ function bgStyle(item, angle = 145) {
 const HERO_SLIDES = [
   { photo: REAL_PHOTOS.exteriorDriveway },
   { photo: REAL_PHOTOS.apartmentExterior },
+  { photo: REAL_PHOTOS.transportVan },
   { photo: REAL_PHOTOS.propertyExterior },
   { photo: REAL_PHOTOS.gardenLawn },
   { photo: REAL_PHOTOS.gardenCactusPath },
@@ -81,6 +83,7 @@ const HERO_SLIDES = [
 const SERVICES_HERO_SLIDES = [
   { photo: REAL_PHOTOS.bedroomInterior },
   { photo: REAL_PHOTOS.apartmentRow },
+  { photo: REAL_PHOTOS.transportVan },
   { photo: REAL_PHOTOS.restaurantInterior },
   { photo: REAL_PHOTOS.conferenceRoomA },
   { photo: REAL_PHOTOS.gardenPath },
@@ -89,6 +92,7 @@ const SERVICES_HERO_SLIDES = [
 const GALLERY_HERO_SLIDES = [
   { photo: REAL_PHOTOS.gardenWalkway },
   { photo: REAL_PHOTOS.apartmentPorch },
+  { photo: REAL_PHOTOS.transportVan },
   { photo: REAL_PHOTOS.gardenCactus },
   { photo: REAL_PHOTOS.roomBuildingExterior },
 ];
@@ -160,6 +164,15 @@ const SERVICES = [
     images: [{ photo: REAL_PHOTOS.gardenPath }, { photo: REAL_PHOTOS.gardenWalkway }, { photo: REAL_PHOTOS.gardenLawn }],
     cta: "Enquire about your event",
   },
+  {
+    id: "07", slug: "transportation", name: "Transportation", icon: Car,
+    tagline: "Travel in comfort — the city, the countryside or the airport",
+    blurb: "Airport transfers, city tours and journeys beyond Hoima, arranged around your stay.",
+    description: "Let Mparo take you where you need to go. Our transportation service is arranged for guests who want a reliable, comfortable ride — an airport transfer, a tour around the city, or a journey further afield. Share your destination and timing, and we will collect you from the hotel and return you at your ease.",
+    features: ["Airport pick-ups and drop-offs", "Tours around the city", "Trips outside the city", "Comfortable guest van", "Flexible timings around your stay", "Booked through the hotel"],
+    images: [{ photo: REAL_PHOTOS.transportVan }],
+    cta: "Request a transfer",
+  },
 ];
 
 const BOOKING_SERVICE_NAMES = SERVICES.map((s) => s.name);
@@ -175,9 +188,10 @@ const GALLERY_TEASER = [
   { label: "Gardens", photo: REAL_PHOTOS.gardenPath },
   { label: "Bar & lounge", photo: REAL_PHOTOS.barBottles },
   { label: "Restaurant", photo: REAL_PHOTOS.restaurantInterior },
+  { label: "Transportation", photo: REAL_PHOTOS.transportVan },
 ];
 
-const CATEGORIES = ["All", "Rooms", "Apartments", "Restaurant", "Bar", "Conference", "Gardens"];
+const CATEGORIES = ["All", "Rooms", "Apartments", "Restaurant", "Bar", "Conference", "Gardens", "Transportation"];
 
 const PHOTOS = [
   { label: "Deluxe guest room", category: "Rooms", photo: REAL_PHOTOS.bedroomInterior },
@@ -198,6 +212,7 @@ const PHOTOS = [
   { label: "Garden pathway", category: "Gardens", photo: REAL_PHOTOS.gardenPath },
   { label: "Lawns & mango trees", category: "Gardens", photo: REAL_PHOTOS.gardenLawn },
   { label: "Main entrance & driveway", category: "Gardens", photo: REAL_PHOTOS.exteriorDriveway },
+  { label: "Guest transport van", category: "Transportation", photo: REAL_PHOTOS.transportVan },
 ];
 
 const VALUES = [
@@ -224,6 +239,7 @@ const FAQS = [
   { q: "Can I request a custom quote for a wedding or company retreat?", a: "Yes — use the Inquiry form and tell us about your event (guest count, date, and any special requirements) and our events team will get back to you with a tailored quote." },
   { q: "Is breakfast included with a room booking?", a: "Yes, breakfast is included with every guest room stay." },
   { q: "What's the difference between a guest room and an apartment?", a: "Guest rooms are our classic hotel stay — spacious, cosy and with breakfast included. Apartments are self-contained and double-roomed, with your own entrance and more independent living space for families, colleagues or longer stays." },
+  { q: "Can you arrange airport or city transport?", a: "Yes. We can arrange comfortable transfers to the airport, tours around the city, and journeys outside Hoima. Use the booking form, choose Transportation, and tell us your destination and time." },
 ];
 
 /* ============================== GLOBAL STYLE ============================== */
@@ -342,12 +358,12 @@ function GlobalStyle() {
         .mparo-hero-badge { left: 50% !important; transform: translateX(-50%) !important; bottom: -14px !important; }
         .mparo-team-grid { grid-template-columns: 1fr 1fr !important; }
         .mparo-team-card { margin-top: 0 !important; }
-        .mparo-gallery-grid { grid-template-columns: 1fr 1fr !important; grid-template-rows: 130px 130px 130px !important; }
+        .mparo-gallery-grid { grid-template-columns: 1fr 1fr !important; grid-template-rows: repeat(4, 130px) !important; }
         .mparo-photo-grid { grid-template-columns: repeat(2, 1fr) !important; }
         .mparo-steps-line { display: none !important; }
       }
       @media (max-width: 520px) {
-        .mparo-gallery-grid { grid-template-columns: 1fr !important; grid-template-rows: repeat(6, 150px) !important; }
+        .mparo-gallery-grid { grid-template-columns: 1fr !important; grid-template-rows: repeat(7, 150px) !important; }
         .mparo-values-grid, .mparo-photo-grid, .mparo-team-grid, .mparo-service-grid { grid-template-columns: 1fr !important; }
       }
       @media (max-width: 640px) {
@@ -710,7 +726,7 @@ function Footer({ navigate }) {
           <div>
             <div className="display" style={{ color: COLORS.white, fontSize: 19, fontWeight: 600, marginBottom: 10 }}>MPARO</div>
             <p style={{ fontSize: 13, color: "#C9B99A", marginBottom: 6 }}>Home of Excellence — Hoima, Uganda</p>
-            <p style={{ fontSize: 13, color: "#C9B99A" }}>Rooms · Apartments · Restaurant · Bar · Conference · Gardens</p>
+            <p style={{ fontSize: 13, color: "#C9B99A" }}>Rooms · Apartments · Restaurant · Bar · Conference · Gardens · Transport</p>
           </div>
           <div>
             <h4 className="display" style={{ color: COLORS.white, fontSize: 15, fontWeight: 600, marginBottom: 14 }}>Explore</h4>
@@ -1130,6 +1146,7 @@ const INQUIRY_TOPICS = [
   "Bar",
   "Conference Facilities",
   "Gardens & Events",
+  "Transportation",
   "Event planning & pricing (wedding, kwanjula, retreat)",
   "Group or corporate booking",
   "Feedback about a recent stay",
@@ -1336,7 +1353,7 @@ function HomePage({ navigate }) {
             stagger={65}
             style={{ fontSize: "clamp(30px, 6.5vw, 52px)", color: COLORS.white, maxWidth: 720, marginBottom: 20, fontWeight: 600, lineHeight: 1.1, textShadow: "0 2px 6px rgba(0,0,0,0.55), 0 1px 22px rgba(0,0,0,0.35)" }}
           />
-          <FadeUp delay={780}><p style={{ fontSize: "clamp(15px, 2.4vw, 17.5px)", maxWidth: 540, color: COLORS.white, fontWeight: 450, marginBottom: 32, lineHeight: 1.6, textShadow: "0 1px 3px rgba(0,0,0,0.65), 0 2px 14px rgba(0,0,0,0.45)" }}>Spacious rooms, self-contained apartments, Ugandan hospitality, tranquil gardens and a conference hall built for every occasion — all under one roof at Mparo.</p></FadeUp>
+          <FadeUp delay={780}><p style={{ fontSize: "clamp(15px, 2.4vw, 17.5px)", maxWidth: 560, color: COLORS.white, fontWeight: 450, marginBottom: 32, lineHeight: 1.6, textShadow: "0 1px 3px rgba(0,0,0,0.65), 0 2px 14px rgba(0,0,0,0.45)" }}>Spacious rooms, self-contained apartments, guest transport, Ugandan hospitality, tranquil gardens and a conference hall built for every occasion — all under one roof at Mparo.</p></FadeUp>
           <FadeUp delay={900}><div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <button onClick={() => goToBooking(navigate, "Guest Rooms")} className="mparo-btn-primary" data-variant="gold" style={{ background: COLORS.gold, color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", border: "none", cursor: "pointer" }}>Book a stay</button>
             <button onClick={() => goToBooking(navigate, "Gardens & Events")} className="mparo-btn-outline" style={{ border: "1.5px solid rgba(255,255,255,0.7)", color: COLORS.white, padding: "15px 26px", fontSize: 14.5, fontWeight: 600, borderRadius: 2, transition: "background .15s ease", background: "none", cursor: "pointer" }}>Plan an event</button>
@@ -1344,14 +1361,14 @@ function HomePage({ navigate }) {
         </div>
       </section>
 
-      <Marquee items={["Guest Rooms", "Apartments", "Restaurant", "Bar", "Conference Facilities", "Gardens & Events", "Home of Excellence"]} />
+      <Marquee items={["Guest Rooms", "Apartments", "Restaurant", "Bar", "Conference Facilities", "Gardens & Events", "Transportation", "Home of Excellence"]} />
 
       <section style={{ position: "relative", padding: "88px 0", background: COLORS.white, overflow: "hidden" }}>
         <div style={{ position: "absolute", top: 60, left: -100, width: 260, height: 260, borderRadius: "50%", background: COLORS.gold, opacity: 0.07, filter: "blur(60px)" }} />
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px" }}>
           <Reveal><div style={{ maxWidth: 640, margin: "0 auto 48px", textAlign: "center" }}>
             <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: COLORS.gold, display: "block", marginBottom: 12 }}>What we offer</span>
-            <AnimatedHeading text="Six ways to experience Mparo" style={{ fontSize: 34, fontWeight: 600 }} />
+            <AnimatedHeading text="Seven ways to experience Mparo" style={{ fontSize: 34, fontWeight: 600 }} />
             <p style={{ color: "#5B5045", fontSize: 16, marginTop: 12 }}>From an overnight stay to a full wedding weekend, every service is delivered with the same standard of care.</p>
           </div></Reveal>
           <div className="mparo-service-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
@@ -1369,9 +1386,9 @@ function HomePage({ navigate }) {
           <Reveal><div style={{ maxWidth: 620, marginBottom: 44 }}>
             <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: COLORS.gold, display: "block", marginBottom: 12 }}>A look inside</span>
             <AnimatedHeading text="Gallery" style={{ fontSize: 34, fontWeight: 600 }} />
-            <p style={{ color: "#5B5045", fontSize: 16, marginTop: 12 }}>A glimpse of our rooms, apartments, gardens and grounds — the full gallery holds many more.</p>
+            <p style={{ color: "#5B5045", fontSize: 16, marginTop: 12 }}>A glimpse of our rooms, apartments, gardens, grounds and transport — the full gallery holds many more.</p>
           </div></Reveal>
-          <div className="mparo-gallery-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gridTemplateRows: "170px 170px", gap: 12 }}>
+          <div className="mparo-gallery-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gridTemplateRows: "170px 170px", gap: 12 }}>
             {GALLERY_TEASER.map((g, i) => (
               <Reveal key={i} delay={i * 80} distance={18} style={{ gridRow: g.tall ? "1 / 3" : undefined }}>
                 <div className="mparo-gallery-item mparo-photo-zoom" onClick={() => navigate("gallery")} style={{
@@ -1402,7 +1419,7 @@ function HomePage({ navigate }) {
               <h2 style={{ fontSize: 32, fontWeight: 600, marginBottom: 18 }}>Gracious hospitality, built on the highest standards in Hoima</h2>
               <p style={{ color: "#5B5045", fontSize: 15.5, marginBottom: 16, lineHeight: 1.65 }}>Mparo Guest Apartment Hotel was built to be more than a place to sleep — it's a destination for rest, celebration and business, 100 metres off Masindi Road.</p>
               <div style={{ display: "flex", gap: 32, marginTop: 20, flexWrap: "wrap", marginBottom: 26 }}>
-                {[[150, "", "Conference seating"], [6, "", "Services on one site"], [100, "%", "Ugandan hospitality"]].map(([n, suf, l]) => (
+                {[[150, "", "Conference seating"], [7, "", "Services on one site"], [100, "%", "Ugandan hospitality"]].map(([n, suf, l]) => (
                   <div key={l} style={{ borderLeft: `2px solid ${COLORS.gold}`, paddingLeft: 12 }}>
                     <strong className="display" style={{ display: "block", fontSize: 24, color: COLORS.maroon }}><Counter value={n} suffix={suf} /></strong>
                     <span style={{ fontSize: 12.5, color: "#5B5045" }}>{l}</span>
@@ -1433,7 +1450,7 @@ function ServicesPage({ navigate }) {
     <>
       <SplitHero
         page="services" navigate={navigate} eyebrow="What we offer" title="Our Services"
-        subtitle="Six ways to experience Mparo, each delivered with the same standard of Ugandan hospitality."
+        subtitle="Seven ways to experience Mparo, each delivered with the same standard of Ugandan hospitality."
         slides={SERVICES_HERO_SLIDES} accent="diagonal"
         chips={SERVICES.map((s) => ({ label: s.name, page: "services", anchor: s.slug }))}
         badge={{ icon: <Users size={16} color={COLORS.maroon} />, title: "150 guests", text: "Conference capacity" }}
@@ -1441,7 +1458,7 @@ function ServicesPage({ navigate }) {
 
       <section style={{ padding: "48px 0", background: COLORS.cream }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px", display: "flex", justifyContent: "space-around", flexWrap: "wrap", gap: 32, textAlign: "center" }}>
-          {[[6, "", "Services under one roof"], [150, "", "Conference seating"], [100, "%", "Ugandan hospitality"], [1, "", "Standard, every time"]].map(([n, suf, l], i) => (
+          {[[7, "", "Services under one roof"], [150, "", "Conference seating"], [100, "%", "Ugandan hospitality"], [1, "", "Standard, every time"]].map(([n, suf, l], i) => (
             <Reveal key={l} delay={i * 100} distance={22}>
               <strong className="display" style={{ display: "block", fontSize: 32, color: COLORS.maroon, fontWeight: 600 }}><Counter value={n} suffix={suf} /></strong>
               <span style={{ fontSize: 12.5, color: "#5B5045" }}>{l}</span>
@@ -1503,7 +1520,7 @@ function GalleryPage({ navigate }) {
 
   return (
     <>
-      <SplitHero page="gallery" navigate={navigate} eyebrow="A look inside" title="Gallery" subtitle="Rooms, apartments, dining, gardens and grounds — browse the full Mparo experience." slides={GALLERY_HERO_SLIDES} />
+      <SplitHero page="gallery" navigate={navigate} eyebrow="A look inside" title="Gallery" subtitle="Rooms, apartments, dining, gardens, grounds and transport — browse the full Mparo experience." slides={GALLERY_HERO_SLIDES} />
       <section style={{ padding: "56px 0 88px", background: COLORS.cream }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px" }}>
           <Reveal><div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 36 }}>
@@ -1582,7 +1599,7 @@ function AboutPage({ navigate }) {
       </section>
       <section style={{ padding: "56px 0", background: COLORS.maroon, color: COLORS.white }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px", display: "flex", justifyContent: "space-around", flexWrap: "wrap", gap: 32, textAlign: "center" }}>
-          {[[150, "", "Conference seating capacity"], [6, "", "Distinct services on one site"], [100, "%", "Ugandan hospitality"], [1, "", "Tranquil garden destination"]].map(([n, suf, l], i) => (
+          {[[150, "", "Conference seating capacity"], [7, "", "Distinct services on one site"], [100, "%", "Ugandan hospitality"], [1, "", "Tranquil garden destination"]].map(([n, suf, l], i) => (
             <Reveal key={l} delay={i * 100} distance={16}>
               <strong className="display" style={{ display: "block", fontSize: 38, color: COLORS.white, fontWeight: 600 }}><Counter value={n} suffix={suf} /></strong>
               <span style={{ fontSize: 13.5, color: "#F3E9DC" }}>{l}</span>
@@ -1871,8 +1888,15 @@ function ScrollProgress() {
   );
 }
 
+const PAGE_KEYS = ["home", "services", "gallery", "about", "contact"];
+
+function pageFromHash() {
+  const key = window.location.hash.replace(/^#/, "").split(/[/?]/)[0];
+  return PAGE_KEYS.includes(key) ? key : "home";
+}
+
 export default function App() {
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState(() => pageFromHash());
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollTarget, setScrollTarget] = useState(null);
   const [bookingIntent, setBookingIntent] = useState({ tab: "booking", service: "", nonce: 0 });
@@ -1888,8 +1912,19 @@ export default function App() {
         nonce: Date.now(),
       });
     }
+    const nextHash = key === "home" ? "" : `#${key}`;
+    if (window.location.hash !== nextHash) {
+      if (nextHash) window.location.hash = key;
+      else window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
     if (!anchor) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   };
+
+  useEffect(() => {
+    const onHash = () => setPage(pageFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     if (!scrollTarget) return;
