@@ -28,6 +28,8 @@ const REAL_PHOTOS = {
   apartmentRow: "/images/appartments2.jpg",
   apartmentPorch: "/images/appartments3.jpg",
   transportVan: "/images/transport.jpeg",
+  guestDrive: "/images/guestdrive.jpeg",
+  guestSeats: "/images/guestdrive2.jpeg",
 };
 
 
@@ -170,7 +172,7 @@ const SERVICES = [
     blurb: "Airport transfers, city tours and journeys beyond Hoima, arranged around your stay.",
     description: "Let Mparo take you where you need to go. Our transportation service is arranged for guests who want a reliable, comfortable ride — an airport transfer, a tour around the city, or a journey further afield. Share your destination and timing, and we will collect you from the hotel and return you at your ease.",
     features: ["Airport pick-ups and drop-offs", "Tours around the city", "Trips outside the city", "Comfortable guest van", "Flexible timings around your stay", "Booked through the hotel"],
-    images: [{ photo: REAL_PHOTOS.transportVan }],
+    images: [{ photo: REAL_PHOTOS.transportVan }, { photo: REAL_PHOTOS.guestDrive }, { photo: REAL_PHOTOS.guestSeats }],
     cta: "Request a transfer",
   },
 ];
@@ -213,6 +215,8 @@ const PHOTOS = [
   { label: "Lawns & mango trees", category: "Gardens", photo: REAL_PHOTOS.gardenLawn },
   { label: "Main entrance & driveway", category: "Gardens", photo: REAL_PHOTOS.exteriorDriveway },
   { label: "Guest transport van", category: "Transportation", photo: REAL_PHOTOS.transportVan },
+  { label: "Inside the guest van", category: "Transportation", photo: REAL_PHOTOS.guestDrive },
+  { label: "Passenger seating", category: "Transportation", photo: REAL_PHOTOS.guestSeats },
 ];
 
 const VALUES = [
@@ -432,6 +436,35 @@ function GlobalStyle() {
       .mparo-hero-chip { transition: transform .2s ease, border-color .2s ease, color .2s ease; }
       .mparo-hero-chip:hover { transform: translateY(-2px); border-color: ${COLORS.gold} !important; color: ${COLORS.maroon} !important; }
       .mparo-hero-badge { animation: floatY 4.5s ease-in-out infinite; }
+      .mparo-svc-carousel { position: relative; }
+      .mparo-svc-carousel-viewport { overflow: hidden; }
+      .mparo-svc-carousel-track { display: flex; will-change: transform; }
+      .mparo-svc-carousel-arrow {
+        position: absolute; top: 46%; transform: translateY(-50%); z-index: 3;
+        width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+        border: 1px solid ${COLORS.line}; background: ${COLORS.white};
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 8px 22px rgba(43,33,28,0.12);
+        transition: background .2s ease, border-color .2s ease, transform .2s ease;
+      }
+      .mparo-svc-carousel-arrow:hover { background: ${COLORS.maroon} !important; border-color: ${COLORS.maroon} !important; }
+      .mparo-svc-carousel-arrow:hover svg { stroke: ${COLORS.white}; }
+      .mparo-svc-carousel-arrow.prev { left: 10px; }
+      .mparo-svc-carousel-arrow.next { right: 10px; }
+      .mparo-svc-carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 26px; }
+      .mparo-svc-carousel-dot {
+        width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+        background: ${COLORS.line}; transition: width .25s ease, background .25s ease;
+      }
+      .mparo-svc-carousel-dot.is-active { width: 26px; border-radius: 8px; background: ${COLORS.gold}; }
+      @media (max-width: 899px) {
+        .mparo-svc-carousel-arrow.prev { left: 0; }
+        .mparo-svc-carousel-arrow.next { right: 0; }
+        .mparo-svc-carousel .mparo-service-card-v2 { height: 400px !important; }
+      }
+      @media (max-width: 639px) {
+        .mparo-svc-carousel .mparo-service-card-v2 { height: 420px !important; }
+      }
       #booking-form { scroll-margin-top: 110px; }
       #booking-form:focus { outline: none; }
       @keyframes prefillPulse {
@@ -971,6 +1004,105 @@ function MiniServiceCard({ service, navigate }) {
   );
 }
 
+function ServiceCarousel({ navigate }) {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(3);
+  const [paused, setPaused] = useState(false);
+  const [vpW, setVpW] = useState(0);
+  const vpRef = useRef(null);
+  const startX = useRef(null);
+
+  useEffect(() => {
+    const update = () => setVisible(window.innerWidth < 640 ? 1 : window.innerWidth < 960 ? 2 : 3);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  useEffect(() => {
+    const el = vpRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setVpW(el.clientWidth));
+    ro.observe(el);
+    setVpW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+
+  const gap = 20;
+  const maxIndex = Math.max(0, SERVICES.length - visible);
+  const current = Math.min(index, maxIndex);
+
+  useEffect(() => {
+    if (index > maxIndex) setIndex(maxIndex);
+  }, [index, maxIndex]);
+
+  const go = useCallback((dir) => {
+    setIndex((i) => {
+      const next = i + dir;
+      if (next < 0) return maxIndex;
+      if (next > maxIndex) return 0;
+      return next;
+    });
+  }, [maxIndex]);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => go(1), 5000);
+    return () => clearInterval(t);
+  }, [paused, go]);
+
+  const slideW = vpW ? (vpW - gap * (visible - 1)) / visible : 0;
+  const x = -current * (slideW + gap);
+
+  return (
+    <div className="mparo-svc-carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <button type="button" className="mparo-svc-carousel-arrow prev" aria-label="Previous services" onClick={() => go(-1)}>
+        <ChevronLeft size={22} color={COLORS.maroon} />
+      </button>
+      <div
+        ref={vpRef}
+        className="mparo-svc-carousel-viewport"
+        onTouchStart={(e) => { startX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (startX.current == null) return;
+          const dx = e.changedTouches[0].clientX - startX.current;
+          if (Math.abs(dx) > 42) go(dx < 0 ? 1 : -1);
+          startX.current = null;
+        }}
+      >
+        <div
+          className="mparo-svc-carousel-track"
+          style={{
+            gap,
+            transform: `translateX(${x}px)`,
+            transition: "transform .6s cubic-bezier(.22,1,.36,1)",
+          }}
+        >
+          {SERVICES.map((s) => (
+            <div key={s.id} style={{ flex: `0 0 ${slideW || 280}px`, minWidth: 0 }}>
+              <MiniServiceCard service={s} navigate={navigate} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <button type="button" className="mparo-svc-carousel-arrow next" aria-label="Next services" onClick={() => go(1)}>
+        <ChevronRight size={22} color={COLORS.maroon} />
+      </button>
+      <div className="mparo-svc-carousel-dots">
+        {Array.from({ length: maxIndex + 1 }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Show services ${i + 1}`}
+            className={`mparo-svc-carousel-dot${i === current ? " is-active" : ""}`}
+            onClick={() => setIndex(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const inputStyle = {
   border: "none", borderBottom: `1.5px solid ${COLORS.line}`, padding: "10px 2px", fontSize: 14,
   fontFamily: "'Work Sans', sans-serif", background: "transparent", borderRadius: 0, color: COLORS.ink, width: "100%",
@@ -1363,7 +1495,7 @@ function HomePage({ navigate }) {
 
       <Marquee items={["Guest Rooms", "Apartments", "Restaurant", "Bar", "Conference Facilities", "Gardens & Events", "Transportation", "Home of Excellence"]} />
 
-      <section style={{ position: "relative", padding: "88px 0", background: COLORS.white, overflow: "hidden" }}>
+      <section style={{ position: "relative", padding: "88px 0", background: COLORS.white, overflow: "visible" }}>
         <div style={{ position: "absolute", top: 60, left: -100, width: 260, height: 260, borderRadius: "50%", background: COLORS.gold, opacity: 0.07, filter: "blur(60px)" }} />
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 24px" }}>
           <Reveal><div style={{ maxWidth: 640, margin: "0 auto 48px", textAlign: "center" }}>
@@ -1371,13 +1503,9 @@ function HomePage({ navigate }) {
             <AnimatedHeading text="Seven ways to experience Mparo" style={{ fontSize: 34, fontWeight: 600 }} />
             <p style={{ color: "#5B5045", fontSize: 16, marginTop: 12 }}>From an overnight stay to a full wedding weekend, every service is delivered with the same standard of care.</p>
           </div></Reveal>
-          <div className="mparo-service-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
-            {SERVICES.map((s, i) => (
-              <Reveal key={s.id} delay={i * 90} distance={20}>
-                <MiniServiceCard service={s} navigate={navigate} />
-              </Reveal>
-            ))}
-          </div>
+          <Reveal distance={20}>
+            <ServiceCarousel navigate={navigate} />
+          </Reveal>
         </div>
       </section>
 
