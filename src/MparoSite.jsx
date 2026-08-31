@@ -1822,7 +1822,7 @@ function ContactPage({ navigate, bookingIntent }) {
         subtitle="Book your stay or plan your event — we're here to help."
         slides={CONTACT_HERO_SLIDES} accent="petals" photoShape="blob"
         ctas={[
-          { label: "Chat on WhatsApp", href: `https://wa.me/256763763228?text=${encodeURIComponent("Hi Mparo, I'd like to ask about...")}`, variant: "maroon" },
+          { label: "Chat on WhatsApp", href: waHref, variant: "maroon" },
           { label: "Call us", href: "tel:+256772405084", variant: "gold" },
         ]}
         badge={{ icon: <Clock size={16} color={COLORS.maroon} />, title: "Fast replies", text: "Usually within a few hours" }}
@@ -1938,14 +1938,14 @@ function ContactPage({ navigate, bookingIntent }) {
 
 /* ============================== WHATSAPP BUTTON ============================== */
 
-const WHATSAPP_NUMBER = "256763763228";
+const WHATSAPP_NUMBER = "256774261209";
 const WHATSAPP_MESSAGE = "Hi Mparo, I'd like to ask about...";
 
 function WhatsAppButton() {
   const [hovered, setHovered] = useState(false);
   const [copied, setCopied] = useState(false);
   const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
-  const displayNumber = "0772 405 084";
+  const displayNumber = "0774 261 209";
 
   const handleClick = () => {
     // Best-effort: also copy the number to the clipboard so there's always a
